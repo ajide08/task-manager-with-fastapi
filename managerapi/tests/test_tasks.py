@@ -72,9 +72,19 @@ async def test_create_task(async_client:AsyncClient):
     data = response.json()
     assert 'id' in data
 
-async def test_get_all_tasks(async_client:AsyncClient):
-    response = await async_client.get('/tasks')
+async def test_get_all_tasks(async_client: AsyncClient):
+    await create_task(async_client, title="Task 1")
+    await create_task(async_client, title="Task 2")
+
+    response = await async_client.get("/tasks")
+
     assert response.status_code == 200
+
+    tasks = response.json()
+
+    assert len(tasks) == 2
+    assert tasks[0]["title"] == "Task 1"
+    assert tasks[1]["title"] == "Task 2"
 
 async def test_get_task_not_found(async_client:AsyncClient):
     response = await async_client.get("/tasks/99999")
@@ -91,6 +101,8 @@ async def test_update_task(async_client:AsyncClient, created_task):
     data = updated_response.json()
     assert data["id"] == task_id
     assert data["description"] == "Build a backend project"
+    assert data["title"] == "Updated title"
+    assert data["completed"] is True
 
 async def test_update_task_not_found(async_client:AsyncClient):
     response = await async_client.patch(f'/tasks/99999', json={'completed':False})

@@ -1,9 +1,7 @@
 # Task Manager API
-
 A RESTful task management API built with FastAPI. This project was created as a hands-on backend project while learning FastAPI, API development, database integration, validation, and testing.
 
 ## Features
-
 * Create tasks
 * Retrieve all tasks
 * Retrieve a task by ID
@@ -17,7 +15,6 @@ A RESTful task management API built with FastAPI. This project was created as a 
 * Automated tests with pytest
 
 ## Tech Stack
-
 * **Python**
 * **FastAPI**
 * **Pydantic**
@@ -30,7 +27,6 @@ A RESTful task management API built with FastAPI. This project was created as a 
 
 
 ## API Endpoints
-
 | Method | Endpoint           | Description      |
 | ------ | ------------------ | ---------------- |
 | POST   | `/task`            | Create a task    |
@@ -40,7 +36,6 @@ A RESTful task management API built with FastAPI. This project was created as a 
 | DELETE | `/tasks/{task_id}` | Delete a task    |
 
 ### Filtering
-
 Tasks can be filtered by completion status:
 GET /tasks?completed=true
 
@@ -53,8 +48,6 @@ You can use the Swagger UI to view and test the available endpoints.
 ## Running Locally
 
 ### 1. Clone the repository
-
-
 git clone <your-repository-url>
 cd taskmanager
 
@@ -62,21 +55,15 @@ cd taskmanager
 ### 2. Create a virtual environment
 python -m venv .venv
 
-
 Activate it:
 **Windows:**
 .venv\Scripts\activate
 
-
 **macOS/Linux:**
 source .venv/bin/activate
 
-
 ### 3. Install dependencies
 pip install -r requirements.txt
-
-
-
 
 
 ### 4. Start the application
@@ -89,30 +76,24 @@ Interactive documentation:
 http://127.0.0.1:8000/docs
 
 ## Running Tests
-
 Run the test suite with:
 pytest
 
 ## Current Limitations
-
 This is a learning project and is not intended to represent a production-ready task management system.
 
 Authentication and authorization are not currently implemented. User ownership and role-based access control are planned as possible future improvements.
 
 ## Future Improvements
-
 * User authentication
 * Authorization and task ownership
-* PostgreSQL support
 * Improved test coverage
 * Rate limiting
 * Deployment
 * Docker containerization
 
 ## What I Learned
-
 This project helped me practice:
-
 * Designing REST APIs with FastAPI
 * Request and response validation with Pydantic
 * Working with SQL databases
